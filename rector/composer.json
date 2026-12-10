@@ -1,5 +1,7 @@
 {
-    "name": "a9f/typo3-migrations-rector",
+    "name": "kaystrobach/migrations-rector",
+    "description": "Rector tooling for kaystrobach/migrations, kept separate from the extension dependencies",
+    "license": "GPL-2.0-or-later",
     "type": "project",
     "authors": [
         {
@@ -10,11 +12,6 @@
     "require": {
         "ergebnis/composer-normalize": "^2.28",
         "ssch/typo3-rector": "^2.11"
-    },
-    "autoload": {
-        "psr-4": {
-            "a9f\\Typo3MigrationsRector\\": "src/"
-        }
     },
     "config": {
         "allow-plugins": {
