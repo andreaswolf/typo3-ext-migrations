@@ -6,23 +6,23 @@ namespace KayStrobach\Migrations\Tests\Functional\Command;
 
 use Doctrine\Migrations\Tools\Console\Command\MigrateCommand;
 use KayStrobach\Migrations\Typo3ConfigurationLoader;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\Console\Helper\HelperSet;
 use Symfony\Component\Console\Helper\QuestionHelper;
 use Symfony\Component\Console\Tester\CommandTester;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
-/**
- * @covers \Doctrine\Migrations\Tools\Console\Command\MigrateCommand
- */
+#[CoversClass(MigrateCommand::class)]
 class MigrateCommandTest extends FunctionalTestCase
 {
     protected array $testExtensionsToLoad = [
-        'typo3conf/ext/migrations',
+        'kaystrobach/migrations',
         'typo3conf/ext/migrations/Tests/Functional/Command/Fixtures/test_migrations',
     ];
 
-    /** @test */
+    #[Test]
     public function migrationCommandExecutesMigrationsDefinedInExtensionWhenMigrationNamespaceIsRegisteredInComposer(): void
     {
         $migrateCommand = $this->get(MigrateCommand::class);
@@ -44,7 +44,7 @@ class MigrateCommandTest extends FunctionalTestCase
         $result = $connection->select(['*'], Typo3ConfigurationLoader::MIGRATION_TABLE_NAME)->fetchAllAssociative();
 
         self::assertCount(1, $result);
-        self::assertSame('KayStrobach\\Migrations\\TestFixtures\\Migrations\\Mysql\\Version20230804102700', $result[0]['version']);
+        self::assertSame(\KayStrobach\Migrations\TestFixtures\Migrations\Mysql\Version20230804102700::class, $result[0]['version']);
 
         $result = $connection->select(['*'], 'pages', ['uid' => 1])->fetchAllAssociative();
         self::assertSame('My test page', $result[0]['title']);

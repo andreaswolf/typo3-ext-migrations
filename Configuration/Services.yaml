@@ -1,21 +1,17 @@
 services:
-  KayStrobach\Migrations\Service\DoctrineService:
-    arguments:
-      - '@TYPO3\CMS\Core\Package\PackageManager'
-      - '@TYPO3\CMS\Core\Database\ConnectionPool'
-      - '@TYPO3\CMS\Core\Log\LogManager'
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  KayStrobach\Migrations\:
+    resource: '../Classes/*'
 
   KayStrobach\Migrations\Tester\DoctrineCommandRunner:
     public: true
-    arguments:
-      - '@Psr\Container\ContainerInterface'
 
-  KayStrobach\Migrations\Typo3ConfigurationLoader:
-    arguments:
-      - '@TYPO3\CMS\Core\Package\PackageManager'
-      - '@TYPO3\CMS\Core\Database\ConnectionPool'
-      - '@TYPO3\CMS\Core\Log\LogManager'
-
+  # Explicit arguments are required: autowiring would inspect the inherited
+  # DependencyFactory constructor and try to pass a "$logger" argument to create()
   KayStrobach\Migrations\Typo3DependencyFactory:
     factory: [null, 'create']
     arguments:

@@ -1,0 +1,21 @@
+{
+    "name": "kaystrobach/migrations-rector",
+    "description": "Rector tooling for kaystrobach/migrations, kept separate from the extension dependencies",
+    "license": "GPL-2.0-or-later",
+    "type": "project",
+    "authors": [
+        {
+            "name": "Andreas Wolf",
+            "email": "dev@a-w.io"
+        }
+    ],
+    "require": {
+        "ergebnis/composer-normalize": "^2.28",
+        "ssch/typo3-rector": "^2.11"
+    },
+    "config": {
+        "allow-plugins": {
+            "ergebnis/composer-normalize": true
+        }
+    }
+}
