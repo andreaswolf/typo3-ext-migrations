@@ -12,13 +12,23 @@ To execute all pending migrations you can run:
 
     <path-to-bin>/typo3 migrations:migrate
 
-# Upgrade from TYPO3 9/10 to 11/12
+# Compatibility
+
+| Extension version | TYPO3        | PHP        |
+|-------------------|--------------|------------|
+| 0.13.x            | 12.4, 13.4   | 8.1 - 8.5  |
+| 0.12.x            | 11.5, 12.4   | 8.0 - 8.3  |
+
+The PHP range is the one tested in CI. Each TYPO3 version still applies its own minimum PHP version,
+for example PHP 8.2 for TYPO3 13.4.
+
+# Upgrade from TYPO3 9/10 to 12/13
 
 Moving to TYPO3 11, this extensions switched from doctrine/migration 2.x to 3.x for compatibility
 with PHP 8.
 
 After running the Database Compare migrations, don't forget to run the Upgrade Wizards which will
-migrate the table `migration_statustable`:
+migrate the table `doctrine_migrationstatus`:
 ```
 bin/typo3 upgrade:run migration_statustable
 ```
@@ -82,10 +92,7 @@ use KayStrobach\Migrations\Migration\AbstractDataHandlerMigration;
 
 class Version20190528172200 extends AbstractDataHandlerMigration
 {
-    /**
-     * @var array
-     */
-    protected $dataMap = [
+    protected array $dataMap = [
         'pages' => [
             'NEW123' => [
                 'title' => 'Test',
