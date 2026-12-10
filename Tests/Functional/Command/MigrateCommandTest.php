@@ -7,15 +7,15 @@ namespace KayStrobach\Migrations\Tests\Functional\Command;
 use Doctrine\DBAL\Connection;
 use Doctrine\Migrations\Tools\Console\Command\MigrateCommand;
 use KayStrobach\Migrations\Typo3ConfigurationLoader;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\Console\Helper\HelperSet;
 use Symfony\Component\Console\Helper\QuestionHelper;
 use Symfony\Component\Console\Tester\CommandTester;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
-/**
- * @covers \Doctrine\Migrations\Tools\Console\Command\MigrateCommand
- */
+#[CoversClass(MigrateCommand::class)]
 class MigrateCommandTest extends FunctionalTestCase
 {
     protected array $testExtensionsToLoad = [
@@ -23,7 +23,7 @@ class MigrateCommandTest extends FunctionalTestCase
         'typo3conf/ext/migrations/Tests/Functional/Command/Fixtures/test_migrations',
     ];
 
-    #[\PHPUnit\Framework\Attributes\Test]
+    #[Test]
     public function migrationCommandExecutesMigrationsDefinedInExtensionWhenMigrationNamespaceIsRegisteredInComposer(): void
     {
         $migrateCommand = $this->get(MigrateCommand::class);

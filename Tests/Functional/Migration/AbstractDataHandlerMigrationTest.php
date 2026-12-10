@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace KayStrobach\Migrations\Tests\Functional\Migration;
 
+use KayStrobach\Migrations\Migration\AbstractDataHandlerMigration;
 use KayStrobach\Migrations\Tester\DoctrineCommandRunner;
 use KayStrobach\Migrations\Typo3ConfigurationLoader;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Authentication\CommandLineUserAuthentication;
 use TYPO3\CMS\Core\Core\Bootstrap;
@@ -13,9 +16,7 @@ use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
-/**
- * @covers \KayStrobach\Migrations\Migration\AbstractDataHandlerMigration
- */
+#[CoversClass(AbstractDataHandlerMigration::class)]
 class AbstractDataHandlerMigrationTest extends FunctionalTestCase
 {
     protected array $testExtensionsToLoad = [
@@ -33,7 +34,7 @@ class AbstractDataHandlerMigrationTest extends FunctionalTestCase
         $GLOBALS['BE_USER']->workspace = 0;
     }
 
-    #[\PHPUnit\Framework\Attributes\Test]
+    #[Test]
     public function dataHandlerMigrationRunsDataHandler(): void
     {
         $this->get(DoctrineCommandRunner::class)->executeMigrateCommand();
