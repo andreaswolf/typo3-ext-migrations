@@ -16,13 +16,14 @@ To execute all pending migrations you can run:
 
 | Extension version | TYPO3        | PHP        |
 |-------------------|--------------|------------|
+| 0.14.x            | 13.4, 14.3   | 8.2 - 8.6  |
 | 0.13.x            | 12.4, 13.4   | 8.1 - 8.5  |
 | 0.12.x            | 11.5, 12.4   | 8.0 - 8.3  |
 
 The PHP range is the one tested in CI. Each TYPO3 version still applies its own minimum PHP version,
-for example PHP 8.2 for TYPO3 13.4.
+for example PHP 8.2 for TYPO3 13.4 with extension version 0.13.x.
 
-# Upgrade from TYPO3 9/10 to 12/13
+# Upgrade from TYPO3 9/10 to 13/14
 
 Moving to TYPO3 11, this extensions switched from doctrine/migration 2.x to 3.x for compatibility
 with PHP 8.
