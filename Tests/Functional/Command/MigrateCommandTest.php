@@ -17,6 +17,10 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 #[CoversClass(MigrateCommand::class)]
 class MigrateCommandTest extends FunctionalTestCase
 {
+    protected array $coreExtensionsToLoad = [
+        'install',
+    ];
+
     protected array $testExtensionsToLoad = [
         'kaystrobach/migrations',
         'typo3conf/ext/migrations/Tests/Functional/Command/Fixtures/test_migrations',

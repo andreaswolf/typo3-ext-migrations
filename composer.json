@@ -60,7 +60,11 @@
 	},
 	"extra": {
 		"typo3/cms": {
-			"extension-key": "migrations"
+			"extension-key": "migrations",
+			"version": "0.14.0",
+			"Package": {
+				"providesPackages": {}
+			}
 		}
 	},
 	"scripts": {

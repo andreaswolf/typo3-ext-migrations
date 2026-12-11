@@ -124,6 +124,28 @@ class Version20190528172400 extends AbstractDataHandlerMigration
 }
 ```
 
+# Running migrations in functional tests
+
+`KayStrobach\Migrations\Tester\DoctrineCommandRunner` runs all pending migrations from within a functional test
+based on `typo3/testing-framework`. This extension depends on EXT:install, so load it as a core extension:
+
+```php
+protected array $coreExtensionsToLoad = [
+    'install',
+];
+
+protected array $testExtensionsToLoad = [
+    'kaystrobach/migrations',
+    // your extension
+];
+
+public function testSomething(): void
+{
+    $this->get(DoctrineCommandRunner::class)->executeMigrateCommand();
+    // ...
+}
+```
+
 # More information
 
 * https://www.doctrine-project.org/projects/doctrine-dbal/en/latest/
