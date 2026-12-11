@@ -80,6 +80,25 @@ Functional tests: TYPO3 `^13.4`, `^14.3` × PHP 8.2-8.6 × lowest/highest. Code 
 `typo3conf/ext` symlink step (v12 only) is removed. Whether the `typo3conf/ext/migrations/...` fixture paths in
 `$testExtensionsToLoad` still resolve on v14 is verified by the v14 functional test run.
 
+### Extension metadata in `composer.json` (ext_emconf.php deprecation)
+
+TYPO3 14.2 deprecated `ext_emconf.php` (Deprecation #108345); v15 stops evaluating it. Classic-mode installations
+of v14 trigger a deprecation unless `composer.json` declares the extension version and `providesPackages`.
+`composer.json` therefore gets `extra.typo3/cms.version` and an empty `extra.typo3/cms.Package.providesPackages`
+(the extension ships no own Composer packages). `ext_emconf.php` is kept, because v13 classic mode and TER/Tailor
+still read it. The version lives in `extra.typo3/cms.version` rather than the top-level `version` field, as
+recommended for packages published on Packagist.
+
+Consequence: each release bumps the version in `composer.json` and `ext_emconf.php`, both matching the Git tag.
+`ext_emconf.php` previously said `1.0.0`/`alpha`, out of sync with the 0.13.x releases; both are set to `0.14.0`.
+The test fixture extensions get the same keys with version `1.0.0` to keep test runs free of the deprecation.
+Once `composer.json` carries this metadata, TYPO3 derives extension dependencies from its `require` section, so
+`typo3/cms-install` makes EXT:install a hard extension dependency. Functional tests (ours and those of extensions
+using `DoctrineCommandRunner`) must load `install` via `$coreExtensionsToLoad`; the README documents this.
+
+Alternatives considered: only fixing the fixtures (installations would still see the deprecation), or deferring
+to v15 support (deprecation noise in every v14 test run and installation).
+
 ### Development tooling
 
 Dev dependencies are raised only as far as needed to resolve and run with v14 (candidates: `phpstan/phpstan` 2.x
@@ -101,6 +120,17 @@ code being refactored to satisfy new rules.
   the declared range.
 - [Lowest-dependency runs pick a doctrine/migrations version without DBAL 4 support] → Raise the
   `doctrine/migrations` lower bound if the lowest-deps job fails.
+
+## Known gaps (PHP 8.6)
+
+Verified locally with PHP 8.6.0 for TYPO3 v13/v14 x lowest/highest dependencies:
+
+- Functional tests pass in all four combinations. With lowest dependencies, PHP deprecations are raised by
+  dependencies only (implicitly nullable parameters in composer/pcre, symfony/stopwatch, symfony/cache-contracts,
+  doctrine/event-manager, TYPO3 core); none by the extension's own code.
+- PHPStan passes with highest dependencies (the only setup CI uses for static analysis).
+- php-cs-fixer (latest 3.95.33) supports PHP syntax only up to 8.5 and aborts on 8.6; there is no fixed release
+  to raise the lower bound to. This affects the `cs:check` CI job on PHP 8.6 only, not the declared runtime range.
 
 ## Migration Plan
 
