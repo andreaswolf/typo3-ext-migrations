@@ -20,6 +20,9 @@ use TYPO3\CMS\Install\Updates\UpgradeWizardInterface;
  * (`Vendor\Site\Migrations\Mysql\Version20230912174700`)
  *
  * Requires the database:updateschema to have been aplied before (increases column size)!
+ *
+ * Uses the TYPO3\CMS\Install upgrade wizard API, which TYPO3 v14 still provides as deprecated aliases of the new
+ * TYPO3\CMS\Core\Upgrades API. Switch to the core API when dropping TYPO3 v13 support (the aliases are removed in v15).
  */
 #[UpgradeWizard('migration_statustable')]
 class StatusTableUpgradeWizard implements UpgradeWizardInterface
