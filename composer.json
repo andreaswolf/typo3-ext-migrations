@@ -29,16 +29,16 @@
 		"typo3/cms-install": "^13.4 || ^14.3"
 	},
 	"require-dev": {
-		"bnf/phpstan-psr-container": "^1.0",
+		"bnf/phpstan-psr-container": "^1.1",
 		"ergebnis/composer-normalize": "^2.28",
-		"phpstan/phpstan": "^1.10",
-		"phpstan/phpstan-doctrine": "^1.3",
-		"phpunit/phpunit": "^10.5",
-		"saschaegerer/phpstan-typo3": "^1.8",
+		"phpstan/phpstan": "^2.1",
+		"phpstan/phpstan-doctrine": "^2.0",
+		"phpunit/phpunit": "^11.2.5",
+		"saschaegerer/phpstan-typo3": "^2.2 || ^3.0",
 		"symfony/console": "^6.2 || ^7.0",
 		"symfony/filesystem": "^6.2 || ^7.0",
 		"typo3/coding-standards": "^0.5.4",
-		"typo3/testing-framework": "^8.2.3 || ^9.0"
+		"typo3/testing-framework": "^9.1"
 	},
 	"autoload": {
 		"psr-4": {
