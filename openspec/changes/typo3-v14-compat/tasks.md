@@ -42,10 +42,10 @@
 
 ## 5. CI
 
-- [ ] 5.1 Update `.github/workflows/ci.yml`: functional test matrix TYPO3 `^13.4`, `^14.3` × PHP 8.2-8.6 ×
+- [x] 5.1 Update `.github/workflows/ci.yml`: functional test matrix TYPO3 `^13.4`, `^14.3` × PHP 8.2-8.6 ×
   lowest/highest, code quality jobs PHP 8.2-8.6, remove the v12 `typo3conf/ext` symlink step and the v13/PHP 8.1
   exclude; verify all CI jobs pass on the branch
-- [ ] 5.2 Check the PHP 8.6 jobs specifically (lowest and highest, v13 and v14); fix deprecations raised by the
+- [x] 5.2 Check the PHP 8.6 jobs specifically (lowest and highest, v13 and v14); fix deprecations raised by the
   extension's own code, and for failures in dependencies raise their lower bound or record the gap per design.md;
   verify all PHP 8.6 jobs pass
 - [x] 5.3 Verify the functional tests pass locally against TYPO3 v14 (including fixture extensions loaded via
