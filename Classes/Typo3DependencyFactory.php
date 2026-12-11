@@ -31,26 +31,19 @@ class Typo3DependencyFactory extends DependencyFactory
             $logManager->getLogger()
         );
 
-        $listener = new PrintMigrationVersionListener($dependencyFactory);
-        if (method_exists($connection, 'getEventManager')) {
-            // doctrine/dbal 3: doctrine/migrations dispatches its events through the connection event manager
-            $connection->getEventManager()->addEventSubscriber($listener);
-        } else {
-            // doctrine/dbal 4 removed the connection event manager. doctrine/migrations then falls back to
-            // a private event manager that can't be reached from outside, so the migrations event dispatcher
-            // is defined here with an event manager carrying our subscriber.
-            // @todo EventDispatcher is marked @internal in doctrine/migrations. Switch to a public API once
-            //       one exists, and drop the doctrine/dbal 3 branch together with TYPO3 v12 support.
-            $eventManager = new EventManager();
-            $eventManager->addEventSubscriber($listener);
-            $dependencyFactory->setDefinition(
-                EventDispatcher::class,
-                static fn (DependencyFactory $dependencyFactory): EventDispatcher => new EventDispatcher(
-                    $dependencyFactory->getConnection(),
-                    $eventManager
-                )
-            );
-        }
+        // doctrine/dbal 4 has no connection event manager. doctrine/migrations then falls back to a private
+        // event manager that can't be reached from outside, so the migrations event dispatcher is defined
+        // here with an event manager carrying our subscriber.
+        // @todo EventDispatcher is marked @internal in doctrine/migrations. Switch to a public API once one exists.
+        $eventManager = new EventManager();
+        $eventManager->addEventSubscriber(new PrintMigrationVersionListener($dependencyFactory));
+        $dependencyFactory->setDefinition(
+            EventDispatcher::class,
+            static fn (DependencyFactory $dependencyFactory): EventDispatcher => new EventDispatcher(
+                $dependencyFactory->getConnection(),
+                $eventManager
+            )
+        );
 
         return $dependencyFactory;
     }

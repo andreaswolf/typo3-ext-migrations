@@ -19,6 +19,10 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 #[CoversClass(AbstractDataHandlerMigration::class)]
 class AbstractDataHandlerMigrationTest extends FunctionalTestCase
 {
+    protected array $coreExtensionsToLoad = [
+        'install',
+    ];
+
     protected array $testExtensionsToLoad = [
         'kaystrobach/migrations',
         'typo3conf/ext/migrations/Tests/Functional/Migration/Fixtures/test_migrations_datahandler',

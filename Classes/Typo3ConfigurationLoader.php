@@ -45,12 +45,7 @@ class Typo3ConfigurationLoader implements ConfigurationLoader
         $configuration->setMetadataStorageConfiguration($metadataStorageConfiguration);
 
         $connection = $this->connectionPool->getConnectionByName(ConnectionPool::DEFAULT_CONNECTION_NAME);
-        $databasePlatform = $connection->getDatabasePlatform();
-        if (method_exists($databasePlatform, 'getName')) {
-            $databasePlatformName = $databasePlatform->getName();
-        } else {
-            $databasePlatformName = PlatformName::getNameForPlatform($databasePlatform);
-        }
+        $databasePlatformName = PlatformName::getNameForPlatform($connection->getDatabasePlatform());
 
         foreach ($this->packageManager->getActivePackages() as $package) {
             [$namespace, $path] = $this->getPackageMigrationNamespaceAndDirectory($package);

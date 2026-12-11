@@ -28,10 +28,7 @@ final class PlatformName
         if ($databasePlatform instanceof PostgreSQLPlatform) {
             return 'postgresql';
         }
-        if (class_exists(SQLitePlatform::class) && $databasePlatform instanceof SQLitePlatform) {
-            return 'sqlite';
-        }
-        if (class_exists(SqlitePlatform::class) && $databasePlatform instanceof SqlitePlatform) {
+        if ($databasePlatform instanceof SQLitePlatform) {
             return 'sqlite';
         }
         throw new \RuntimeException(sprintf('Unsupported platform %s', get_class($databasePlatform)), 1732200673);
