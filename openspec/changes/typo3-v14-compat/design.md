@@ -131,6 +131,7 @@ Verified locally with PHP 8.6.0 for TYPO3 v13/v14 x lowest/highest dependencies:
 - PHPStan passes with highest dependencies (the only setup CI uses for static analysis).
 - php-cs-fixer (latest 3.95.33) supports PHP syntax only up to 8.5 and aborts on 8.6; there is no fixed release
   to raise the lower bound to. This affects the `cs:check` CI job on PHP 8.6 only, not the declared runtime range.
+  Decision: the `cs:check` x PHP 8.6 CI job is excluded until php-cs-fixer supports 8.6.
 
 ## Migration Plan
 
